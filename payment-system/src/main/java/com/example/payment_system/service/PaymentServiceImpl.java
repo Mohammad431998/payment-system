@@ -29,7 +29,7 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     @Transactional
     public PaymentResponse createPayment(CreatePaymentRequest request) {
-        return paymentRepository.findByIdempotencyKey(request.getIdempotencyKey())
+        return paymentRepository.findByOrderId(request.getOrderId())
                 .map(PaymentMapper::toResponse)
                 .orElseGet(() -> {
                     Payment payment = Payment.builder()
@@ -52,6 +52,13 @@ public class PaymentServiceImpl implements PaymentService {
         Payment payment = paymentRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Payment not found with id: " + id));
 
+        return PaymentMapper.toResponse(payment);
+    }
+
+    @Override
+    public PaymentResponse getPaymentByOrderId(String orderId) {
+        Payment payment = paymentRepository.findByOrderId(orderId)
+                .orElseThrow(() -> new ResourceNotFoundException("Payment not found with orderId: " + orderId));
         return PaymentMapper.toResponse(payment);
     }
 

@@ -42,4 +42,9 @@ public class PaymentController {
     ) {
         return ResponseEntity.ok(paymentService.refundPayment(id, request));
     }
+
+    @GetMapping("/order/{orderId}")
+    public ResponseEntity<PaymentResponse> getPaymentByOrderId(@PathVariable String orderId) {
+        return ResponseEntity.ok(paymentService.getPaymentByOrderId(orderId));
+    }
 }

@@ -2,6 +2,7 @@ package com.example.payment_system.dtos;
 
 
 import com.example.payment_system.enums.PaymentMethod;
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.*;
 import lombok.*;
 

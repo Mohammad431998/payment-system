@@ -26,7 +26,7 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "order_id", nullable = false)
+    @Column(unique = true,name = "order_id", nullable = false)
     private String orderId;
 
     @Column(name = "user_id", nullable = false)

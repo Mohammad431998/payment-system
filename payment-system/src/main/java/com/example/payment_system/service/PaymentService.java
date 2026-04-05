@@ -9,6 +9,7 @@ import com.example.payment_system.dtos.RefundResponse;
 public interface PaymentService {
     PaymentResponse createPayment(CreatePaymentRequest request);
     PaymentResponse getPaymentById(Long id);
+    PaymentResponse getPaymentByOrderId(String orderId);
     PaymentResponse processPayment(Long id, boolean simulateSuccess);
     RefundResponse refundPayment(Long id, RefundRequest request);
 }
